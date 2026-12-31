@@ -24,6 +24,10 @@ python3 -m http.server 3000 --bind 0.0.0.0
 
 Abra `http://localhost:3000/maratona-star-wars/`. Os caminhos usam o prefixo `/maratona-star-wars/`, adequado ao GitHub Pages deste repositório. A URL de destino é `https://michaelfdias.github.io/maratona-star-wars/`; a publicação não é realizada pelo código.
 
+## Identidade visual
+
+Tema espacial com capa estrelada, tipografia de abertura e acentos amarelos. Escuro é o padrão para novos visitantes; preferências já salvas são respeitadas. Claro e OLED permanecem disponíveis. `star-wars-theme.css` centraliza a identidade das quatro páginas, sem imagens externas ou animações.
+
 ## Dados e privacidade
 
 Progresso e preferências ficam nas chaves próprias `star-wars-watchlist-v1` e `star-wars-display-v1`, isoladas da maratona Marvel no mesmo domínio. Backups têm `catalog: "star-wars"`; arquivos de outra maratona são rejeitados antes da substituição do progresso. Sem analytics nesta cópia: o token do site original foi removido.

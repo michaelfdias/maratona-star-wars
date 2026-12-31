@@ -46,3 +46,7 @@ Referência: 31/12/2026. Treze longas de cinema lançados e três extras histór
 Ao incorporar um lançamento, verificar a fonte oficial, adicionar ID estável e sinopse, atualizar contagens na documentação e os testes de cobertura. Não incluir projetos anunciados como lançados. O relatório independente registra a fonte e a data da verificação; não implica auditoria de todo material audiovisual de Star Wars.
 
 Executar `node --test tests/catalog.test.cjs` para validar conjuntos esperados, sinopses, grupos, metadados, scripts e rotas. Executar `node tests/browser.cjs` com servidor local e Playwright para verificar filtros, busca, progresso, isolamento, preferências, backup, páginas e layouts móvel/desktop. Não há build de produção.
+
+## Identidade visual Star Wars
+
+`star-wars-theme.css` é carregado após os estilos legados nas quatro páginas: preto espacial, amarelo, estrelas estáticas em CSS e título contornado com fallback acessível. Escuro é o padrão sem preferências salvas; Claro e OLED preservados, inclusive migração da preferência legada. OLED mantém fundo preto absoluto. Nenhuma fonte, imagem ou trilha externa é carregada.

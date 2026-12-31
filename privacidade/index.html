@@ -1,19 +1,19 @@
-<!doctype html><html lang="pt-BR" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fafaf9"><script>
+<!doctype html><html lang="pt-BR" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c14"><script>
 /* Aparência compartilhada, inclusive em páginas restauradas pelo Safari.
    theme prevalece; dark é legado apenas para migração de dados antigos. */
 (()=>{
   const key='star-wars-display-v1';
   const allowed=['light','dark','oled'];
   function syncTheme(){
-    let theme='light';
+    let theme='dark';
     try{
       const stored=JSON.parse(localStorage.getItem(key)||'{}');
       if(allowed.includes(stored?.theme))theme=stored.theme;
-      else if(stored?.dark===true)theme='dark';
+      else if(stored?.dark===false)theme='light';
     }catch(error){}
     document.documentElement.dataset.theme=theme;
     const meta=document.querySelector('meta[name="theme-color"]');
-    if(meta)meta.content=theme==='oled'?'#000000':theme==='dark'?'#141615':'#fafaf9';
+    if(meta)meta.content=theme==='oled'?'#000000':theme==='dark'?'#080c14':'#f5f4ee';
   }
   syncTheme();
   window.addEventListener('pageshow',syncTheme);
@@ -33,7 +33,7 @@ html[data-theme="light"]{
   --brand:#806300;--brand-dark:#8a1b2c;--hero-bg:#876800;
   --hero-fg:#fff;--hero-sub:rgba(255,255,255,.9);--red:#876800
 }
-</style><link rel="stylesheet" href="/maratona-star-wars/shared-footer.css?v=nav-touch-fix-20261014"><link rel="stylesheet" href="/maratona-star-wars/oled-theme.css?v=oled-20261014"></head><body><div class="wrap"><a class="back" href="https://michaelfdias.github.io/maratona-star-wars/?v=themefix-20261014" aria-label="Voltar à lista de filmes">← Voltar à maratona</a><header class="hero"><p class="kicker">Maratona Star Wars</p><h1>Política de Privacidade</h1><p>Entenda quais informações ficam no seu dispositivo, quais serviços externos participam do funcionamento do site e como entrar em contato.</p></header><main>
+</style><link rel="stylesheet" href="/maratona-star-wars/shared-footer.css?v=nav-touch-fix-20261014"><link rel="stylesheet" href="/maratona-star-wars/oled-theme.css?v=oled-20261014"><link rel="stylesheet" href="/maratona-star-wars/star-wars-theme.css?v=galaxy-1"></head><body><div class="wrap"><a class="back" href="https://michaelfdias.github.io/maratona-star-wars/?v=themefix-20261014" aria-label="Voltar à lista de filmes">← Voltar à maratona</a><header class="hero"><p class="kicker">Maratona Star Wars</p><h1>Política de Privacidade</h1><p>Entenda quais informações ficam no seu dispositivo, quais serviços externos participam do funcionamento do site e como entrar em contato.</p></header><main>
 <p class="muted"><small>Última atualização: 31 de dezembro de 2026</small></p>
 <section><h2>1. Sobre esta política</h2><p>Esta Política de Privacidade descreve o funcionamento da Maratona Star Wars, disponível em <a href="https://michaelfdias.github.io/maratona-star-wars/?v=themefix-20261014">https://michaelfdias.github.io/maratona-star-wars/</a>, um projeto independente hospedado no GitHub Pages. Para solicitações sobre privacidade, utilize <a href="mailto:atalhos.item_9s@icloud.com">atalhos.item_9s@icloud.com</a>.</p></section>
 <section><h2>2. Informações salvas no navegador</h2><p>Ao marcar filmes, registrar datas, atribuir avaliações ou alterar preferências, o site guarda essas informações no <strong>armazenamento local do navegador (localStorage)</strong>. Esses registros não são enviados pelo site a um banco de dados próprio e não exigem conta ou identificação pessoal.</p><p>É possível exportar um arquivo JSON com os registros ou importar um backup. A função de redefinição apaga os dados da aplicação nesse navegador; limpar os dados do site nas configurações do navegador também pode removê-los. Os dados não são sincronizados entre aparelhos automaticamente.</p></section>
