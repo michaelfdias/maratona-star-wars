@@ -6,7 +6,8 @@ const vm=require('node:vm');
 const root=path.resolve(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const data=vm.runInNewContext(html.slice(html.indexOf('const sections='),html.indexOf('const expandedSynopses'))+';({sections,synopses})');
-const films=data.sections.flatMap(s=>s.items);
+const items=data.sections.flatMap(s=>s.items);
+const films=items.filter(f=>f.kind==='film');
 // Independent expected inventory, deliberately not derived from the catalog under test.
 const expected={
 'a-new-hope-1977':1977,'empire-strikes-back-1980':1980,'return-of-the-jedi-1983':1983,
@@ -17,7 +18,7 @@ const expected={
 test('complete inventory, no duplicate IDs, correct release years and synopses',()=>{
  assert.equal(films.length,16);assert.equal(new Set(films.map(f=>f.id)).size,16);
  assert.deepEqual([...films.map(f=>f.id)].sort(),Object.keys(expected).sort());
- assert.deepEqual(Object.keys(data.synopses).sort(),Object.keys(expected).sort());
+ assert.deepEqual(Object.keys(data.synopses).sort(),[...items.map(f=>f.id)].sort());
  for(const f of films){assert.equal(f.year,expected[f.id]);assert.ok(f.pt&&f.en&&f.note);assert.ok(data.synopses[f.id].length>50);assert.equal(f.future,false);}
 });
 test('filter membership: 9 saga, 13 cinema, 16 total',()=>{
@@ -37,3 +38,5 @@ test('all scripts compile, local routes resolve and sharing has no stale catalog
   }
  }
 });
+
+test('unique seasons and required story bridge',()=>{assert.equal(items.filter(f=>f.kind==='season').length,26);assert.equal(new Set(items.map(f=>f.id)).size,items.length);const ids=items.map(f=>f.id);assert.ok(ids.indexOf('mandalorian-s2')<ids.indexOf('boba-fett-s1'));assert.ok(ids.indexOf('boba-fett-s1')<ids.indexOf('mandalorian-s3'));});
