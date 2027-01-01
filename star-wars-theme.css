@@ -87,3 +87,14 @@ html[data-theme] .mini-drawer .header h1 .hero-title-last{font-size:30px}
   html[data-theme] .header h1 .hero-title-word{-webkit-text-stroke:0;color:CanvasText!important}
   html[data-theme] .header,html[data-theme] .hero{background-image:none}
 }
+
+/* Equal segments in both the main toolbar and the minimal-mode drawer. */
+html[data-theme] .filters{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+html[data-theme] .filters .filter{
+  width:100%;min-width:0;white-space:normal;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;min-height:40px;
+}
