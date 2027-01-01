@@ -7,8 +7,8 @@ Cópia dos nove arquivos versionados da Maratona Marvel, commit `4481e2203a473ec
 ## Contratos
 
 - 16 IDs estáveis, 16 sinopses, cinco seções. `saga` = 9, `recommended` = 4, `optional` = 3.
-- Filtros: Saga 9; Saga + cinema 13; Todos 16. Busca por título PT/EN ou ano combinada com o filtro.
-- Ordem editorial: IV–VI, I–III, VII–IX, outros longas por lançamento, TV histórica por lançamento. Alternativa por ano de lançamento, não cronologia interna.
+- Filtros: Saga 9; Saga + cinema 13; Todos 16. Busca por título PT/EN, título alternativo (`alt`) ou ano, sem distinção de acentos, maiúsculas ou pontuação, combinada com o filtro.
+- Ordem principal: longas de cinema por data de lançamento, divididos em quatro seções; TV histórica opcional ao final, também por lançamento. Alternativa por década, com a TV intercalada; não há cronologia interna. Novos filmes entram após o último lançamento.
 - Estado por ID: visto, data e avaliação de 1 a 5. Seções recolhidas, filtros, busca e preferências persistidos.
 - Aparência Claro/Escuro/OLED compartilhada entre quatro páginas; modo minimalista, barra flutuante e voltar ao topo preservados.
 - LocalStorage próprio: `star-wars-watchlist-v1` / `star-wars-display-v1`; evento `star-wars-display-updated`.

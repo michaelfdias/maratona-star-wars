@@ -53,7 +53,7 @@ Séries, curtas, documentários, especiais LEGO, atrações de parques, compila�
 - *The Clone Wars* identificado como longa de 2008, distinto da série.
 - *The Ewok Adventure* reconhecido como título alternativo de *Caravan of Courage*, sem duplicação.
 - Separação editorial de TV histórica e cinema.
-- Ordem sugerida explicitamente editorial; agrupamento por ano não é anunciado como cronologia interna.
+- Ordem principal por data de lançamento (revisada em 01/01/2027); agrupamento por década não é anunciado como cronologia interna.
 - Armazenamento e identificador de backup específicos de Star Wars.
 - Encontrado e comunicado ao implementador um resíduo de texto Marvel nos links de WhatsApp das quatro páginas. A correção foi aplicada e conferida independentemente: os quatro links agora contêm somente a mensagem Star Wars e o endereço do repositório de destino.
 
