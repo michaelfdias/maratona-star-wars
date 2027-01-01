@@ -14,6 +14,8 @@ Starfighter (2027) é documentado como futuro, fora do contador. Séries, curtas
 
 Veja a [auditoria independente](docs/AUDITORIA.md) para a lista de referência, fontes, exclusões e limites; e a [especificação](docs/ESPECIFICACAO.md) para manutenção.
 
+A lista principal segue a **ordem de lançamento** dos 13 longas; os três extras de TV ficam ao final. A opção “Organizar por década” intercala os extras pela data.
+
 ## Executar
 
 Sem dependências de produção ou etapa de build. Na pasta pai do repositório:
@@ -22,7 +24,7 @@ Sem dependências de produção ou etapa de build. Na pasta pai do repositório:
 python3 -m http.server 3000 --bind 0.0.0.0
 ```
 
-Abra `http://localhost:3000/maratona-star-wars/`. Os caminhos usam o prefixo `/maratona-star-wars/`, adequado ao GitHub Pages deste repositório. A URL de destino é `https://michaelfdias.github.io/maratona-star-wars/`; a publicação não é realizada pelo código.
+Abra `http://localhost:3000/maratona-star-wars/`. Os caminhos usam o prefixo `/maratona-star-wars/`, adequado ao GitHub Pages deste repositório. A URL de destino é `https://michaelfdias.com.br/maratona-star-wars/`; a publicação não é realizada pelo código.
 
 ## Identidade visual
 

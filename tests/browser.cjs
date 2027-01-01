@@ -10,6 +10,7 @@ const assert=require('node:assert/strict');
  await page.evaluate(()=>localStorage.setItem('marvel-watchlist-v1',JSON.stringify({'iron-man-2008':{watched:true}})));
  await page.locator('[data-filter="saga"]').click();assert.equal(await page.locator('.movie').count(),9);
  await page.locator('[data-filter="recommended"]').click();assert.equal(await page.locator('.movie').count(),13);
+ for(const [term,ids] of [['imperio',['empire-strikes-back-1980']],['Episodio IV',['a-new-hope-1977']],['guerra nas estrelas',['a-new-hope-1977']],['contra ataca',['empire-strikes-back-1980']]]){await page.locator('#search').fill(term);assert.deepEqual(await page.locator('.check').evaluateAll(els=>els.map(e=>e.dataset.id)),ids,term);}
  await page.locator('#search').fill('Grogu');assert.equal(await page.locator('.movie').count(),1);
  await page.locator('.check').check();await page.reload();assert.equal(await page.locator('.check').isChecked(),true);assert.equal(await page.locator('#search').inputValue(),'Grogu');
  assert.equal(await page.locator('#watched').innerText(),'1');
@@ -17,6 +18,7 @@ const assert=require('node:assert/strict');
  await page.locator('#search-clear').click();await page.locator('[data-filter="all"]').click();
  await page.locator('.synopsis-toggle').first().click();assert.equal(await page.locator('.synopsis-toggle').first().getAttribute('aria-expanded'),'true');
  await page.locator('#open-settings').click();await page.locator('#theme').selectOption('oled');await page.locator('#ratings').check();await page.locator('#dates').check();await page.locator('#chronological').check();await page.locator('#close-settings').click();
+ assert.deepEqual(await page.locator('.section-heading-title').allInnerTexts(),['Década de 1970','Década de 1980','Década de 1990','Década de 2000','Década de 2010','Década de 2020']);
  assert.equal(await page.locator('html').getAttribute('data-theme'),'oled');
  const movie=page.locator('.movie').filter({has:page.locator('[data-id="mandalorian-and-grogu-2026"]')});
  await movie.locator('[data-value="4"]').click();await movie.locator('.date').fill('2026-12-31');
